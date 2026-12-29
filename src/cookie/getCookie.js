@@ -5,11 +5,11 @@
  * @return {String}
  */
 function getCookie(name) {
-    var arr = document.cookie.replace(/\s/g, "").split(';');
+    var arr = document.cookie.split(';');
     for (var i = 0; i < arr.length; i++) {
-        var tempArr = arr[i].split('=');
-        if (tempArr[0] == name) {
-            return decodeURIComponent(tempArr[1]);
+        var separator = arr[i].indexOf('=');
+        if (separator !== -1 && arr[i].slice(0, separator).trim() === name) {
+            return decodeURIComponent(arr[i].slice(separator + 1));
         }
     }
     return '';
